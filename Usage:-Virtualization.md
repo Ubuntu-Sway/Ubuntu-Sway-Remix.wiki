@@ -4,4 +4,4 @@ You need to enable 3D hardware acceleration in VirtualBox settings. VirtualBox i
 
 ## QEMU/KVM
 
-Currently, Ubuntu Sway Remix can not run in QEMU (see https://github.com/Ubuntu-Sway/Ubuntu-Sway-Remix/issues/3). It is possible to run Ubuntu Sway Remix in Virt Manager, with enabled OpenGL/VirtIO video driver (virgl)
+Ubuntu Sway Remix supports QEMU/KVM, but only with Pixman-based software renderer (enabled automatically at boot time, when QEMU/KVM is detected). QEMU is also does not support hardware cursors. It is possible to run Ubuntu Sway Remix in Virt Manager, with enabled OpenGL/VirtIO video driver (virgl)
