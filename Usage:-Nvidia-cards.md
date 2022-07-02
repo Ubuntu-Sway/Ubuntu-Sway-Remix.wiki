@@ -17,7 +17,23 @@ The best result you get is using Nvidia driver 510 and above. To get latest stab
    * If after reboot you will have an invisible cursor, also add `export WLR_NO_HARDWARE_CURSORS=1` variable
 4) Pass `--unsupported-gpu` flag to Sway:
 
-   * Edit `/etc/greetd/config.toml` and change `command = "sway"` to `command = "sway --unsupported-gpu"`
+   * Edit `/etc/greetd/config.toml` and change `command = "sway"` to `command = "sway --unsupported-gpu"` like this
+
+      `[terminal]`
+      `vt = "next"`
+
+      `[default_session]`
+       
+       `command = "tuigreet --remember --time --issue --asterisks --cmd sway"`
+       
+       `user = "greeter"`
+ 
+      `[initial_session]`
+      
+      `command = "sway --unsupported-gpu"`
+      
+      `user = "username"`
+
 5) After reboot you should be able to using Sway with proprietary Nvidia driver!
 
 ![2022-06-14T13 14 11,477276887+04 00](https://user-images.githubusercontent.com/11344982/173552880-753f68a9-15a0-4ba8-ac98-2ba64801cb63.png)
