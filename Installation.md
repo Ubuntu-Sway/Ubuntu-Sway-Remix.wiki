@@ -1,4 +1,4 @@
-## # System requirenments
+## System requirenments
 
 Minimal system requirements:
 
