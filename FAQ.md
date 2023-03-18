@@ -66,6 +66,13 @@ add this to `.config/sway/variables.d/autostart.conf`:
 set $autotiling ""
 
 ```
+**Note:** on Ubuntu Sway 22.04 and 22.10 comment the following line in `/etc/sway/config.d/99-autostart-applications.conf`
+
+```
+
+'[ -x "$(command -v autotiling)" ] && autotiling -w 1 3 5 7 9'
+
+```
 
 ### How can I disable the clipboard history?
 
@@ -74,6 +81,14 @@ add this to `.config/sway/variables.d/autostart.conf`:
 ```
 set $cliphist_watch ""
 set $cliphist_store ""
+
+```
+**Note:** on Ubuntu Sway 22.04 and 22.10 comment the following lines in `/etc/sway/config.d/99-autostart-applications.conf'
+
+```
+
+'[ -x "$(command -v wl-paste)" ] && [ -x "$(command -v cliphist)" ] && wl-paste --watch cliphist store'
+'[ -x "$(command -v wl-paste)" ] && [ -x "$(command -v cliphist)" ] && wl-paste --watch pkill -RTMIN+9 waybar'
 
 ```
 
