@@ -25,6 +25,10 @@ Change the waybar position by creating or updating your `~/.config/waybar/config
 rm $HOME/.config/nwg-wrapper/help.sh
 ```
 
+### How can I view Sway's startup log (23.04 or newer)?
+
+`journalctl /usr/bin/sway`
+
 ### Screen is corrupted after return from sleep or hibernate mode
 
 Try to add `WLR_DRM_NO_MODIFIERS=1` in `/etc/profile.d/sway.sh`
@@ -98,7 +102,7 @@ set $cliphist_store ""
 
 You can add variable overrides in `~/.config/sway/variables.d/` and add more sway configuration inside `~/.config/sway/config.d/`. please refer to the [sway wiki](https://github.com/swaywm/sway/wiki) for lots of ideas and hints. Make sure the files in either location end in .conf for them to be loaded.
 
-### How can I customize waybar without losing my customization after an upgrade?
+### How can I customize waybar without losing my customization after an upgrade (22.04 - 23.04 only)?
 
 Copy over and edit the customization template, it will get picked up automatically:
 
@@ -108,7 +112,7 @@ cp ~/.config/waybar/config.jsonc.example ~/.config/waybar/config.jsonc
 
 ### How can I set a fixed geo location for the night-light feature?
 
-Update the waybar module by creating or updating your `~/.config/waybar/config.jsonc` with appropriate values for latitude and longitude:
+Update the waybar module by creating or editing your `~/.config/waybar/config.jsonc` with appropriate values for latitude and longitude:
 
 ```jsonc
 {
@@ -131,6 +135,12 @@ Update the waybar module by creating or updating your `~/.config/waybar/config.j
     },
 }
 ```
+
+### How to restart Waybar on Ubuntu Sway Remix 23.10 or newer?
+
+Since Ubuntu Sway Remix 23.10 Waybar starts using systemd (as a user service). To restart Waybar after changing configuration, use the following command:
+
+`systemctl --user restart waybar`
 
 ### How can I change background image?
 
